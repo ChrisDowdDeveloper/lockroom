@@ -1,10 +1,11 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         case_sensitive=False,
-        extra="ignore"
+        extra="ignore",
     )
 
     app_name: str = "lockroom-model"
@@ -12,7 +13,7 @@ class Settings(BaseSettings):
 
     environment: str = Field(
         default="development",
-        validation_alias="APP_ENV"
+        validation_alias="APP_ENV",
     )
 
     model_service_token: SecretStr = SecretStr("")
