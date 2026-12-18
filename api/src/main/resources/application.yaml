@@ -1,16 +1,41 @@
 spring:
   application:
     name: lockroom-api
+  profiles:
+    active: ${APP_ENV:development}
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
 
 management:
   endpoints:
     web:
       exposure:
         include: health,info
-
   endpoint:
     health:
       show-details: never
+
+lockroom:
+  database:
+    url: ${DATABASE_URL:}
+    username: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+
+  supabase:
+    jwks-url: ${SUPABASE_JWKS_URL:}
+
+  odds:
+    api-key: ${ODDS_API_KEY:}
+
+  model:
+    service-url: ${MODEL_SERVICE_URL:http://localhost:8000}
+    service-token: ${MODEL_SERVICE_TOKEN:}
+
+  jobs:
+    token: ${JOB_TOKEN:}
+
+  notifications:
+    vapid-public-key: ${VAPID_PUBLIC_KEY:}
+    vapid-private-key: ${VAPID_PRIVATE_KEY:}
+    recap-webhook-url: ${RECAP_WEBHOOK_URL:}
