@@ -76,14 +76,9 @@ jobs:
           cache: maven
           cache-dependency-path: api/pom.xml
 
-      - name: Configure Maven Wrapper
-        run: |
-          sed -i 's/\r$//' mvnw
-          chmod +x mvnw
-
       - name: Build and test backend
-        run: ./mvnw -B clean verify
-
+        run: mvn -B -s settings.xml clean verify
+        
   # ==========================================
   # FASTAPI MODEL SERVICE
   # ==========================================
