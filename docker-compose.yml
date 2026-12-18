@@ -1,0 +1,89 @@
+name: lockroom
+
+services:
+
+  # PostgreSQL Database
+  db:
+    image: postgres:17-alpine
+    container_name: lockroom-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lockroom}
+      POSTGRES_USER: ${POSTGRES_USER:-lockroom}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - lockroom-network
+
+  # FastAPI Model Service
+  model:
+    build:
+      context: ./model
+      dockerfile: Dockerfile
+    container_name: lockroom-model
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - lockroom-network
+
+  # Spring Boot API
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: lockroom-api
+    environment:
+      SERVER_PORT: 8080
+      SPRING_APPLICATION_NAME: lockroom-api
+      MODEL_SERVICE_URL: http://model:8000
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      model:
+        condition: service_healthy
+    networks:
+      - lockroom-network
+
+  # React Frontend
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: lockroom-web
+    environment:
+      VITE_API_URL: http://localhost:8080
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      api:
+        condition: service_started
+    networks:
+      - lockroom-network
+
+volumes:
+  postgres-data:
+
+networks:
+  lockroom-network:
+    driver: bridge
