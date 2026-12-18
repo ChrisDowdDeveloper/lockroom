@@ -78,7 +78,7 @@ jobs:
 
       - name: Build and test backend
         run: mvn -B -s settings.xml clean verify
-        
+
   # ==========================================
   # FASTAPI MODEL SERVICE
   # ==========================================
@@ -163,7 +163,7 @@ jobs:
           curl --fail --silent --show-error \
             --retry 30 \
             --retry-delay 2 \
-            --retry-connrefused \
+            --retry-all-errors \
             http://localhost:8080/health
 
       - name: Verify Actuator health
@@ -181,7 +181,7 @@ jobs:
           curl --fail --silent --show-error \
             --retry 30 \
             --retry-delay 2 \
-            --retry-connrefused \
+            --retry-all-errors \
             http://localhost:5173/ > /dev/null
 
       - name: Verify PostgreSQL
