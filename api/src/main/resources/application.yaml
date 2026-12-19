@@ -4,6 +4,26 @@ spring:
   profiles:
     active: ${APP_ENV:development}
 
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/lockroom}
+    username: ${DATABASE_USERNAME:lockroom}
+    password: ${DATABASE_PASSWORD:}
+
+  jpa:
+    open-in-view: false
+
+    hibernate:
+      ddl-auto: validate
+
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  sql:
+    init:
+      mode: never
+
 server:
   port: ${SERVER_PORT:8080}
 
