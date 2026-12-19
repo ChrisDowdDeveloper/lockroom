@@ -19,7 +19,7 @@ class ApiApplicationTests {
 	@ServiceConnection
 	static final PostgreSQLContainer POSTGRES =
 			 new PostgreSQLContainer("postgres:17-alpine")
-					 .withDatabaseName("lockeroom_test");
+					 .withDatabaseName("lockroom_test");
 
 	@Autowired
 	private JdbcTemplate jdbcTemplate;
