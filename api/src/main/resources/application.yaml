@@ -35,7 +35,7 @@ spring:
     events:
       completion-mode: UPDATE
       jdbc:
-        schema-intialization:
+        schema-initialization:
           enabled: false
 
 server:
