@@ -1,13 +1,10 @@
 export const env = Object.freeze({
-    apiUrl:
-        import.meta.env.VITE_API_URL ||
-        "http://localhost:8080",
 
-    supabaseUrl:
-        import.meta.env.VITE_SUPABASE_URL || "",
+    apiUrl: import.meta.env.VITE_API_URL ?? 'http://localhost:8080',
 
-    supabasePublishableKey:
-        import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "",
+    supabaseUrl: import.meta.env.VITE_SUPABASE_URL ?? '',
+
+    supabasePublishableKey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '',
 
     isDevelopment: import.meta.env.DEV,
 

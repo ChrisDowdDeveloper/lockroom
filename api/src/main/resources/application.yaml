@@ -57,7 +57,11 @@ lockroom:
     password: ${DATABASE_PASSWORD:}
 
   supabase:
+    issuer: ${SUPABASE_ISSUER:}
     jwks-url: ${SUPABASE_JWKS_URL:}
+
+  security:
+    allowed-origins: ${AUTH_ALLOWED_ORIGINS:http://localhost:5173}
 
   odds:
     api-key: ${ODDS_API_KEY:}
