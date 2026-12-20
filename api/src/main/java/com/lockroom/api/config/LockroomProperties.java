@@ -19,6 +19,7 @@ public record LockroomProperties(
     ) {}
 
     public record Supabase(
+            String issuer,
             String jwksUrl
     ) {}
 

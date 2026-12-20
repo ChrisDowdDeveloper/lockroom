@@ -48,6 +48,9 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Run frontend auth tests
+        run: npm test
+
       - name: Build frontend
         run: npm run build
 
