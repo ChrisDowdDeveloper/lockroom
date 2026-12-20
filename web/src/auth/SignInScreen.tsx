@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
+import type { SubmitEvent } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 export function SignInScreen({ client }: { client: SupabaseClient }) {
@@ -9,7 +9,7 @@ export function SignInScreen({ client }: { client: SupabaseClient }) {
     const [error, setError] = useState('')
     const [cooldownUntil, setCooldownUntil] = useState(0)
 
-    async function send(event: FormEvent<HTMLFormElement>) {
+    async function send(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault()
         if (busy) return
         if (Date.now() < cooldownUntil) {
@@ -38,22 +38,24 @@ export function SignInScreen({ client }: { client: SupabaseClient }) {
 
     return (
         <>
-            <p className="eyebrow">MEMBER ACCESS</p>
-            <h1>{sent ? 'Check your inbox' : 'Welcome to Lockroom.'}</h1>
-            <p className="muted">{sent
-                ? 'If delivery is available for this address, you’ll receive a one-time sign-in link. Open it to continue.'
-                : 'Enter your email to create an account or sign in. No password needed.'}</p>
-            <form onSubmit={send}>
-                <label htmlFor="email">Email address</label>
-                <input id="email" type="email" autoComplete="email" required maxLength={254}
-                       value={email} onChange={(event) => { setEmail(event.target.value); setSent(false) }}
-                       placeholder="you@example.com" disabled={busy} />
-                <button className="primary" type="submit" disabled={busy}>
-                    {busy ? 'Sending…' : sent ? 'Send another link' : 'Send magic link'}
+            <h1 className="display">{sent ? 'Check your inbox' : 'Sign in'}</h1>
+            <p className="lede">{sent
+                ? <>We sent a sign-in link to <strong>{email.trim()}</strong>. Open it to finish signing in.</>
+                : 'Enter your email and we’ll send you a one-time sign-in link. New to Lockroom? The same link creates your account.'}</p>
+            <form className="stack" onSubmit={send}>
+                <div className="field">
+                    <label htmlFor="email">Email</label>
+                    <input id="email" type="email" autoComplete="email" required maxLength={254}
+                           value={email} onChange={(event) => { setEmail(event.target.value); setSent(false) }}
+                           placeholder="you@example.com" disabled={busy} />
+                </div>
+                <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
+                    {busy ? 'Sending…' : sent ? 'Send another link' : 'Email me a sign-in link'}
                 </button>
             </form>
-            {error && <p className="notice error" role="alert">{error}</p>}
-            {sent && <p className="notice" role="status">Check spam or junk if the email doesn’t arrive.</p>}
+            {error && <p className="notice notice-error" role="alert">{error}</p>}
+            {sent && <p className="notice" role="status">Didn’t get it? Check spam or junk, or send another link after a minute.</p>}
+            <p className="fine-print">No password needed. Each link works once and expires soon.</p>
         </>
     )
 }

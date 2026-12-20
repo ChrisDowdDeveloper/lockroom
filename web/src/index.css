@@ -1,14 +1,39 @@
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #f3f5f1;
-  background: #0b100e;
+  /* Lockroom 1.0 design tokens (from the UI mocks) */
+  --bg: #0a0d14;
+  --panel: #0c111a;
+  --panel-border: #1a2130;
+  --card: #0f1520;
+  --card-border: #1c2433;
+  --raised: #131a26;
+  --input-bg: #090d15;
+  --input-border: #263041;
+  --text: #eef2f7;
+  --muted: #9aa5b6;
+  --subtle: #78849a;
+  --lime: #d9fb3c;
+  --lime-hover: #e6ff6b;
+  --on-lime: #0b0f17;
+  --outline: #2a3446;
+  --danger: #f27b6b;
+  --danger-border: #7d342e;
+  --warn: #f5c56b;
+
+  --display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  color-scheme: dark;
 }
+
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; min-width: 280px; min-height: 100vh; }
+body { margin: 0; min-width: 300px; min-height: 100vh; background: var(--bg); }
 button, input { font: inherit; }
-button:focus-visible, input:focus-visible { outline: 3px solid #d0f59d; outline-offset: 3px; }
-button:disabled, input:disabled { opacity: 0.60; cursor: not-allowed; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+button:disabled, input:disabled { opacity: 0.55; cursor: not-allowed; }

@@ -31,15 +31,18 @@ export function ConfirmScreen({ client, link, onFinish }: {
 
     return (
         <>
-            <p className="eyebrow">EMAIL VERIFICATION</p>
-            <h1>Confirm sign-in.</h1>
-            <p className="muted">Continue only if you requested this link yourself. Signing in may replace a session in this browser.</p>
-            {!link.tokenHash && <p className="notice error" role="alert">This link is missing, invalid, or already cleared.</p>}
-            {error && <p className="notice error" role="alert">{error}</p>}
-            <button className="primary" onClick={() => void confirm()} disabled={!link.tokenHash || busy || attempted}>
-                {busy ? 'Confirming…' : 'Confirm sign-in'}
-            </button>
-            <button className="secondary" onClick={onFinish} disabled={busy}>Back to Lockroom</button>
+            <h1 className="display">Confirm sign-in</h1>
+            <p className="lede">Tap the button below to finish signing in. Only continue if you asked for this link.</p>
+            <div className="stack">
+                <button className="btn btn-primary btn-block" onClick={() => void confirm()}
+                        disabled={!link.tokenHash || busy || attempted}>
+                    {busy ? 'Confirming…' : 'Confirm sign-in'}
+                </button>
+                <button className="btn btn-outline btn-block" onClick={onFinish} disabled={busy}>Back to Lockroom</button>
+            </div>
+            {!link.tokenHash && <p className="notice notice-error" role="alert">This link is incomplete or invalid. Request a new sign-in link.</p>}
+            {error && <p className="notice notice-error" role="alert">{error}</p>}
+            <p className="fine-print">Signing in replaces any account that’s already signed in on this browser.</p>
         </>
     )
 }
