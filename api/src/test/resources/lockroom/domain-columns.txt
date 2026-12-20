@@ -1,0 +1,354 @@
+app_user|auth_issuer|text|NO|-|-
+app_user|auth_subject|text|NO|-|-
+app_user|avatar_url|text|YES|-|-
+app_user|created_at|timestamp with time zone|NO|-|-
+app_user|deleted_at|timestamp with time zone|YES|-|-
+app_user|display_name|text|NO|-|-
+app_user|email|text|YES|-|-
+app_user|id|uuid|NO|-|-
+app_user|status|text|NO|-|-
+app_user|updated_at|timestamp with time zone|NO|-|-
+app_user|username|text|NO|-|-
+challenge_grade_revision|challenge_id|uuid|NO|-|-
+challenge_grade_revision|grade_facts|jsonb|NO|-|-
+challenge_grade_revision|grade|text|NO|-|-
+challenge_grade_revision|market_result_revision|bigint|NO|-|-
+challenge_grade_revision|recorded_at|timestamp with time zone|NO|-|-
+challenge_grade_revision|winner_user_id|uuid|YES|-|-
+challenge|accepted_at|timestamp with time zone|YES|-|-
+challenge|challenger_line|numeric|YES|12|4
+challenge|challenger_outcome_id|uuid|NO|-|-
+challenge|challenger_price|integer|NO|-|-
+challenge|challenger_quote_observed_at|timestamp with time zone|NO|-|-
+challenge|challenger_user_id|uuid|NO|-|-
+challenge|contract_snapshot|jsonb|NO|-|-
+challenge|created_at|timestamp with time zone|NO|-|-
+challenge|expires_at|timestamp with time zone|NO|-|-
+challenge|game_id|uuid|NO|-|-
+challenge|group_season_id|uuid|NO|-|-
+challenge|id|uuid|NO|-|-
+challenge|market_id|uuid|NO|-|-
+challenge|opponent_line|numeric|YES|12|4
+challenge|opponent_outcome_id|uuid|NO|-|-
+challenge|opponent_price|integer|NO|-|-
+challenge|opponent_quote_observed_at|timestamp with time zone|NO|-|-
+challenge|opponent_user_id|uuid|NO|-|-
+challenge|quoted_at|timestamp with time zone|NO|-|-
+challenge|result_revision|bigint|YES|-|-
+challenge|rules_version|text|NO|-|-
+challenge|settled_at|timestamp with time zone|YES|-|-
+challenge|sportsbook_id|uuid|NO|-|-
+challenge|status|text|NO|-|-
+challenge|winner_user_id|uuid|YES|-|-
+competition_pick|game_id|uuid|NO|-|-
+competition_pick|graded_at|timestamp with time zone|YES|-|-
+competition_pick|group_season_id|uuid|NO|-|-
+competition_pick|id|uuid|NO|-|-
+competition_pick|is_lock|boolean|NO|-|-
+competition_pick|points_awarded|integer|YES|-|-
+competition_pick|result_revision|bigint|YES|-|-
+competition_pick|season_id|uuid|NO|-|-
+competition_pick|selected_team_id|uuid|NO|-|-
+competition_pick|status|text|NO|-|-
+competition_pick|submitted_at|timestamp with time zone|NO|-|-
+competition_pick|updated_at|timestamp with time zone|NO|-|-
+competition_pick|user_id|uuid|NO|-|-
+competition_pick|week_id|uuid|NO|-|-
+friend_group|archived_at|timestamp with time zone|YES|-|-
+friend_group|created_at|timestamp with time zone|NO|-|-
+friend_group|id|uuid|NO|-|-
+friend_group|name|text|NO|-|-
+friend_group|owner_user_id|uuid|NO|-|-
+game_analysis|build_lease_until|timestamp with time zone|YES|-|-
+game_analysis|build_token|uuid|YES|-|-
+game_analysis|created_at|timestamp with time zone|NO|-|-
+game_analysis|failure_code|text|YES|-|-
+game_analysis|game_id|uuid|NO|-|-
+game_analysis|generated_at|timestamp with time zone|YES|-|-
+game_analysis|id|uuid|NO|-|-
+game_analysis|input_fingerprint|text|NO|-|-
+game_analysis|model_run_key|text|NO|-|-
+game_analysis|report_version|text|NO|-|-
+game_analysis|report|jsonb|YES|-|-
+game_analysis|status|text|NO|-|-
+game_result_revision|away_score|integer|YES|-|-
+game_result_revision|game_id|uuid|NO|-|-
+game_result_revision|home_score|integer|YES|-|-
+game_result_revision|recorded_at|timestamp with time zone|NO|-|-
+game_result_revision|revision|bigint|NO|-|-
+game_result_revision|source_fingerprint|text|NO|-|-
+game_result_revision|status|text|NO|-|-
+game|away_score|integer|YES|-|-
+game|away_team_id|uuid|NO|-|-
+game|home_score|integer|YES|-|-
+game|home_team_id|uuid|NO|-|-
+game|id|uuid|NO|-|-
+game|kickoff_at|timestamp with time zone|NO|-|-
+game|provider_keys|jsonb|NO|-|-
+game|result_revision|bigint|NO|-|-
+game|revealed_at|timestamp with time zone|YES|-|-
+game|schedule_revision|bigint|NO|-|-
+game|season_id|uuid|NO|-|-
+game|stats_complete|boolean|NO|-|-
+game|stats_revision|bigint|NO|-|-
+game|status|text|NO|-|-
+game|week_id|uuid|NO|-|-
+group_invite|created_at|timestamp with time zone|NO|-|-
+group_invite|expires_at|timestamp with time zone|NO|-|-
+group_invite|group_season_id|uuid|NO|-|-
+group_invite|id|uuid|NO|-|-
+group_invite|inviter_user_id|uuid|NO|-|-
+group_invite|revoked_at|timestamp with time zone|YES|-|-
+group_invite|token_hash|text|NO|-|-
+group_member|group_id|uuid|NO|-|-
+group_member|joined_at|timestamp with time zone|NO|-|-
+group_member|left_at|timestamp with time zone|YES|-|-
+group_member|role|text|NO|-|-
+group_member|status|text|NO|-|-
+group_member|user_id|uuid|NO|-|-
+group_scoring_rule|frozen_at|timestamp with time zone|YES|-|-
+group_scoring_rule|future_loss|integer|NO|-|-
+group_scoring_rule|future_win|integer|NO|-|-
+group_scoring_rule|futures_enabled|boolean|NO|-|-
+group_scoring_rule|group_season_id|uuid|NO|-|-
+group_scoring_rule|lock_loss|integer|NO|-|-
+group_scoring_rule|lock_win|integer|NO|-|-
+group_scoring_rule|locks_enabled|boolean|NO|-|-
+group_scoring_rule|regular_loss|integer|NO|-|-
+group_scoring_rule|regular_win|integer|NO|-|-
+group_season_member|enrolled_at|timestamp with time zone|NO|-|-
+group_season_member|group_id|uuid|NO|-|-
+group_season_member|group_season_id|uuid|NO|-|-
+group_season_member|status_changed_at|timestamp with time zone|NO|-|-
+group_season_member|status|text|NO|-|-
+group_season_member|user_id|uuid|NO|-|-
+group_season|activated_at|timestamp with time zone|YES|-|-
+group_season|completed_at|timestamp with time zone|YES|-|-
+group_season|created_at|timestamp with time zone|NO|-|-
+group_season|group_id|uuid|NO|-|-
+group_season|id|uuid|NO|-|-
+group_season|season_id|uuid|NO|-|-
+group_season|start_week_id|uuid|NO|-|-
+group_season|status|text|NO|-|-
+group_week_award|award_revision|bigint|NO|-|-
+group_week_award|awarded_at|timestamp with time zone|NO|-|-
+group_week_award|group_season_id|uuid|NO|-|-
+group_week_award|points|integer|NO|-|-
+group_week_award|tiebreak_error|integer|YES|-|-
+group_week_award|user_id|uuid|NO|-|-
+group_week_award|week_id|uuid|NO|-|-
+group_week_result|award_revision|bigint|NO|-|-
+group_week_result|finalized_at|timestamp with time zone|YES|-|-
+group_week_result|group_season_id|uuid|NO|-|-
+group_week_result|input_fingerprint|text|NO|-|-
+group_week_result|season_id|uuid|NO|-|-
+group_week_result|status|text|NO|-|-
+group_week_result|updated_at|timestamp with time zone|NO|-|-
+group_week_result|week_id|uuid|NO|-|-
+injury_report|detail|text|YES|-|-
+injury_report|game_id|uuid|YES|-|-
+injury_report|id|uuid|NO|-|-
+injury_report|player_id|uuid|NO|-|-
+injury_report|provider_key|text|NO|-|-
+injury_report|reported_at|timestamp with time zone|NO|-|-
+injury_report|source_revision|text|NO|-|-
+injury_report|status|text|NO|-|-
+insight_request|analysis_id|uuid|YES|-|-
+insight_request|completed_at|timestamp with time zone|YES|-|-
+insight_request|failure_code|text|YES|-|-
+insight_request|game_id|uuid|NO|-|-
+insight_request|idempotency_key|text|NO|-|-
+insight_request|id|uuid|NO|-|-
+insight_request|lease_until|timestamp with time zone|YES|-|-
+insight_request|requested_at|timestamp with time zone|NO|-|-
+insight_request|season_id|uuid|NO|-|-
+insight_request|slot|integer|YES|-|-
+insight_request|state|text|NO|-|-
+insight_request|user_id|uuid|NO|-|-
+insight_request|week_id|uuid|NO|-|-
+insight_week_quota|allowance|integer|NO|-|-
+insight_week_quota|created_at|timestamp with time zone|NO|-|-
+insight_week_quota|user_id|uuid|NO|-|-
+insight_week_quota|week_id|uuid|NO|-|-
+job_run|attempt_count|integer|NO|-|-
+job_run|error_code|text|YES|-|-
+job_run|finished_at|timestamp with time zone|YES|-|-
+job_run|id|uuid|NO|-|-
+job_run|job_name|text|NO|-|-
+job_run|lease_until|timestamp with time zone|YES|-|-
+job_run|metrics|jsonb|NO|-|-
+job_run|scheduled_for|timestamp with time zone|NO|-|-
+job_run|started_at|timestamp with time zone|YES|-|-
+job_run|state|text|NO|-|-
+market_outcome|id|uuid|NO|-|-
+market_outcome|label|text|NO|-|-
+market_outcome|market_id|uuid|NO|-|-
+market_outcome|outcome_key|text|NO|-|-
+market_outcome|player_id|uuid|YES|-|-
+market_outcome|side_code|text|NO|-|-
+market_outcome|team_id|uuid|YES|-|-
+market_result_revision|facts|jsonb|NO|-|-
+market_result_revision|market_id|uuid|NO|-|-
+market_result_revision|recorded_at|timestamp with time zone|NO|-|-
+market_result_revision|result_value|numeric|YES|12|4
+market_result_revision|revision|bigint|NO|-|-
+market_result_revision|rules_version|text|NO|-|-
+market_result_revision|source_fingerprint|text|NO|-|-
+market_result_revision|state|text|NO|-|-
+market_result_revision|winning_outcome_id|uuid|YES|-|-
+market|contract_key|text|NO|-|-
+market|created_at|timestamp with time zone|NO|-|-
+market|game_id|uuid|YES|-|-
+market|id|uuid|NO|-|-
+market|kind|text|NO|-|-
+market|period|text|NO|-|-
+market|player_id|uuid|YES|-|-
+market|result_revision|bigint|NO|-|-
+market|rules_key|text|NO|-|-
+market|season_id|uuid|NO|-|-
+market|stat_code|text|YES|-|-
+market|status|text|NO|-|-
+market|team_id|uuid|YES|-|-
+model_prediction|confidence|numeric|YES|9|8
+model_prediction|explanation|text|YES|-|-
+model_prediction|fair_line|numeric|YES|12|4
+model_prediction|id|uuid|NO|-|-
+model_prediction|input_data_as_of|timestamp with time zone|NO|-|-
+model_prediction|input_fingerprint|text|NO|-|-
+model_prediction|loss_probability|numeric|NO|9|8
+model_prediction|market_id|uuid|NO|-|-
+model_prediction|metadata|jsonb|NO|-|-
+model_prediction|model_version|text|NO|-|-
+model_prediction|outcome_id|uuid|NO|-|-
+model_prediction|predicted_at|timestamp with time zone|NO|-|-
+model_prediction|push_probability|numeric|NO|9|8
+model_prediction|reference_book_id|uuid|YES|-|-
+model_prediction|reference_line|numeric|YES|12|4
+model_prediction|reference_price|integer|YES|-|-
+model_prediction|run_key|text|NO|-|-
+model_prediction|win_probability|numeric|NO|9|8
+notification_delivery|attempt_count|integer|NO|-|-
+notification_delivery|channel|text|NO|-|-
+notification_delivery|delivered_at|timestamp with time zone|YES|-|-
+notification_delivery|id|uuid|NO|-|-
+notification_delivery|last_error|text|YES|-|-
+notification_delivery|lease_until|timestamp with time zone|YES|-|-
+notification_delivery|next_attempt_at|timestamp with time zone|YES|-|-
+notification_delivery|notification_id|uuid|NO|-|-
+notification_delivery|provider_message_id|text|YES|-|-
+notification_delivery|push_subscription_id|uuid|YES|-|-
+notification_delivery|state|text|NO|-|-
+notification_preference|challenge_enabled|boolean|NO|-|-
+notification_preference|extra_reminder_minutes|integer|YES|-|-
+notification_preference|in_app_enabled|boolean|NO|-|-
+notification_preference|reminder_enabled|boolean|NO|-|-
+notification_preference|reminder_minutes|integer|NO|-|-
+notification_preference|user_id|uuid|NO|-|-
+notification_preference|web_push_enabled|boolean|NO|-|-
+notification_preference|weekly_award_enabled|boolean|NO|-|-
+notification|created_at|timestamp with time zone|NO|-|-
+notification|dedupe_key|text|NO|-|-
+notification|id|uuid|NO|-|-
+notification|kind|text|NO|-|-
+notification|payload|jsonb|NO|-|-
+notification|user_id|uuid|NO|-|-
+odds_quote|american_price|integer|NO|-|-
+odds_quote|expires_at|timestamp with time zone|YES|-|-
+odds_quote|id|uuid|NO|-|-
+odds_quote|line|numeric|YES|12|4
+odds_quote|observed_at|timestamp with time zone|NO|-|-
+odds_quote|outcome_id|uuid|NO|-|-
+odds_quote|received_at|timestamp with time zone|NO|-|-
+odds_quote|source_key|text|NO|-|-
+odds_quote|sportsbook_id|uuid|NO|-|-
+odds_quote|status|text|NO|-|-
+pick_grade_revision|graded_at|timestamp with time zone|NO|-|-
+pick_grade_revision|pick_id|uuid|NO|-|-
+pick_grade_revision|points|integer|YES|-|-
+pick_grade_revision|result_revision|bigint|NO|-|-
+pick_grade_revision|result|text|NO|-|-
+pick_grade_revision|scoring_snapshot|jsonb|NO|-|-
+player_game_stat|final|boolean|NO|-|-
+player_game_stat|game_id|uuid|NO|-|-
+player_game_stat|player_id|uuid|NO|-|-
+player_game_stat|recorded_at|timestamp with time zone|NO|-|-
+player_game_stat|source_revision|bigint|NO|-|-
+player_game_stat|stat_code|text|NO|-|-
+player_game_stat|value|numeric|NO|12|4
+player|active|boolean|NO|-|-
+player|current_team_id|uuid|YES|-|-
+player|full_name|text|NO|-|-
+player|id|uuid|NO|-|-
+player|position|text|YES|-|-
+player|provider_keys|jsonb|NO|-|-
+push_subscription|active|boolean|NO|-|-
+push_subscription|auth_secret|text|NO|-|-
+push_subscription|created_at|timestamp with time zone|NO|-|-
+push_subscription|endpoint|text|NO|-|-
+push_subscription|id|uuid|NO|-|-
+push_subscription|last_seen_at|timestamp with time zone|YES|-|-
+push_subscription|p256dh|text|NO|-|-
+push_subscription|user_id|uuid|NO|-|-
+season_team|season_id|uuid|NO|-|-
+season_team|team_id|uuid|NO|-|-
+season|champion_finalized_at|timestamp with time zone|YES|-|-
+season|champion_revision|bigint|NO|-|-
+season|champion_team_id|uuid|YES|-|-
+season|id|uuid|NO|-|-
+season|regular_start_at|timestamp with time zone|NO|-|-
+season|status|text|NO|-|-
+season|year|integer|NO|-|-
+sportsbook|active|boolean|NO|-|-
+sportsbook|code|text|NO|-|-
+sportsbook|id|uuid|NO|-|-
+sportsbook|name|text|NO|-|-
+sportsbook|provider_keys|jsonb|NO|-|-
+super_bowl_grade_revision|graded_at|timestamp with time zone|NO|-|-
+super_bowl_grade_revision|pick_id|uuid|NO|-|-
+super_bowl_grade_revision|points|integer|YES|-|-
+super_bowl_grade_revision|result_revision|bigint|NO|-|-
+super_bowl_grade_revision|result|text|NO|-|-
+super_bowl_grade_revision|scoring_snapshot|jsonb|NO|-|-
+super_bowl_pick|graded_at|timestamp with time zone|YES|-|-
+super_bowl_pick|group_season_id|uuid|NO|-|-
+super_bowl_pick|id|uuid|NO|-|-
+super_bowl_pick|points_awarded|integer|YES|-|-
+super_bowl_pick|result_revision|bigint|YES|-|-
+super_bowl_pick|season_id|uuid|NO|-|-
+super_bowl_pick|selected_team_id|uuid|NO|-|-
+super_bowl_pick|status|text|NO|-|-
+super_bowl_pick|submitted_at|timestamp with time zone|NO|-|-
+super_bowl_pick|updated_at|timestamp with time zone|NO|-|-
+super_bowl_pick|user_id|uuid|NO|-|-
+team|active|boolean|NO|-|-
+team|code|text|NO|-|-
+team|id|uuid|NO|-|-
+team|name|text|NO|-|-
+team|provider_keys|jsonb|NO|-|-
+user_sportsbook_preference|created_at|timestamp with time zone|NO|-|-
+user_sportsbook_preference|is_primary|boolean|NO|-|-
+user_sportsbook_preference|sportsbook_id|uuid|NO|-|-
+user_sportsbook_preference|user_id|uuid|NO|-|-
+week_tiebreak_game|designated_at|timestamp with time zone|NO|-|-
+week_tiebreak_game|frozen_at|timestamp with time zone|YES|-|-
+week_tiebreak_game|game_id|uuid|NO|-|-
+week_tiebreak_game|season_id|uuid|NO|-|-
+week_tiebreak_game|week_id|uuid|NO|-|-
+weekly_tiebreaker|game_id|uuid|NO|-|-
+weekly_tiebreaker|group_season_id|uuid|NO|-|-
+weekly_tiebreaker|predicted_total|integer|NO|-|-
+weekly_tiebreaker|season_id|uuid|NO|-|-
+weekly_tiebreaker|submitted_at|timestamp with time zone|NO|-|-
+weekly_tiebreaker|updated_at|timestamp with time zone|NO|-|-
+weekly_tiebreaker|user_id|uuid|NO|-|-
+weekly_tiebreaker|week_id|uuid|NO|-|-
+week|ends_at|timestamp with time zone|NO|-|-
+week|id|uuid|NO|-|-
+week|phase|text|NO|-|-
+week|schedule_complete|boolean|NO|-|-
+week|schedule_revision|bigint|NO|-|-
+week|season_id|uuid|NO|-|-
+week|sequence|integer|NO|-|-
+week|starts_at|timestamp with time zone|NO|-|-
+week|status|text|NO|-|-
+week|week_number|integer|NO|-|-
