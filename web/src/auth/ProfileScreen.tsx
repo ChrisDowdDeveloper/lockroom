@@ -1,8 +1,19 @@
 import { useEffect, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { SubmitEvent } from 'react'
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import { profileError, syncMember, updateMember } from './accountApi'
 import type { MemberProfile } from './accountApi'
+import {Avatar} from "../ui/Avatar.tsx";
+import {AppShell} from "../ui/AppShell.tsx";
+
+const USERNAME = /^[a-z0-9_]{3,24}$/
+
+function usernameHint(input: string, saved: string): { tone: 'ok' | 'info' | 'warn'; text: string } {
+    const normalized = input.trim().toLowerCase()
+    if (normalized === saved) return { tone: 'ok', text: `@${saved} is yours` }
+    if (USERNAME.test(normalized)) return { tone: 'info', text: `Save to claim @${normalized}` }
+    return { tone: 'warn', text: '3–24 letters, digits, or underscores' }
+}
 
 function ProfileEditor({ profile, token, onSaved }: {
     profile: MemberProfile
@@ -15,12 +26,13 @@ function ProfileEditor({ profile, token, onSaved }: {
     const [busy, setBusy] = useState(false)
     const [error, setError] = useState('')
     const [saved, setSaved] = useState(false)
+    const hint = usernameHint(username, profile.username)
 
-    async function save(event: FormEvent<HTMLFormElement>) {
+    async function save(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault()
         if (busy) return
         const normalized = username.trim().toLowerCase()
-        if (normalized !== profile.username && !/^[a-z0-9_]{3,24}$/.test(normalized)) {
+        if (normalized !== profile.username && !USERNAME.test(normalized)) {
             setError('Choose 3–24 letters, digits, or underscores.')
             return
         }
@@ -47,20 +59,41 @@ function ProfileEditor({ profile, token, onSaved }: {
 
     return (
         <form onSubmit={save}>
-            <label htmlFor="profile-username">Username</label>
-            <input id="profile-username" autoComplete="username" value={username} maxLength={39}
-                   required disabled={busy} onChange={(e) => { setUsername(e.target.value); setSaved(false) }} />
-            <p className="field-help">Custom usernames use 3–24 letters, digits, or underscores. Your temporary username can stay unchanged.</p>
-            <label htmlFor="profile-name">Display name</label>
-            <input id="profile-name" autoComplete="nickname" required maxLength={80} value={displayName}
-                   disabled={busy} onChange={(e) => { setDisplayName(e.target.value); setSaved(false) }} />
-            <label htmlFor="profile-avatar">Avatar URL <span className="field-help">(optional)</span></label>
-            <input id="profile-avatar" type="url" maxLength={2048} value={avatarUrl}
-                   disabled={busy} placeholder="https://…" onChange={(e) => { setAvatarUrl(e.target.value); setSaved(false) }} />
-            <p className="field-help">Leave blank for your default avatar. Lockroom does not retrieve the image server-side.</p>
-            <button type="submit" className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
+            <div className="avatar-row">
+                <Avatar name={profile.displayName} url={profile.avatarUrl} />
+                <button type="button" className="btn btn-text" disabled={busy || !avatarUrl}
+                        onClick={() => { setAvatarUrl(''); setSaved(false) }}>
+                    Use default
+                </button>
+            </div>
+            <div className="form-grid">
+                <div className="field">
+                    <label htmlFor="profile-name">Display name</label>
+                    <input id="profile-name" autoComplete="nickname" required maxLength={80} value={displayName}
+                           disabled={busy} onChange={(e) => { setDisplayName(e.target.value); setSaved(false) }} />
+                </div>
+                <div className="field">
+                    <label htmlFor="profile-username">Username</label>
+                    <input id="profile-username" autoComplete="username" value={username} maxLength={39}
+                           required disabled={busy} aria-describedby="profile-username-hint"
+                           onChange={(e) => { setUsername(e.target.value); setSaved(false) }} />
+                    <p id="profile-username-hint" className={`field-hint ${hint.tone}`}>{hint.text}</p>
+                </div>
+                <div className="field span-2">
+                    <label htmlFor="profile-avatar">Photo URL <span className="optional">(optional)</span></label>
+                    <input id="profile-avatar" type="url" maxLength={2048} value={avatarUrl} disabled={busy}
+                           placeholder="https://…" aria-describedby="profile-avatar-hint"
+                           onChange={(e) => { setAvatarUrl(e.target.value); setSaved(false) }} />
+                    <p id="profile-avatar-hint" className="field-hint">
+                        Must start with https://. Leave blank to use your initial.
+                    </p>
+                </div>
+            </div>
             {saved && <p className="notice" role="status">Profile saved.</p>}
-            {error && <p className="notice error" role="alert">{error}</p>}
+            {error && <p className="notice notice-error" role="alert">{error}</p>}
+            <div className="form-actions">
+                <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
+            </div>
         </form>
     )
 }
@@ -72,6 +105,7 @@ export function ProfileScreen({ session, client }: { session: Session; client: S
     const [signingOut, setSigningOut] = useState(false)
     const [retry, setRetry] = useState(0)
     const token = session.access_token
+    const email = profile?.email ?? session.user.email ?? null
 
     useEffect(() => {
         const abort = new AbortController()
@@ -101,23 +135,38 @@ export function ProfileScreen({ session, client }: { session: Session; client: S
     }
 
     return (
-        <>
-            <p className="eyebrow">YOUR ACCOUNT</p>
-            <h1>{profile && !error ? 'Your profile.' : 'Member access.'}</h1>
-            {error ? <>
-                <p role="alert" className="notice error">{error}</p>
-                <button className="secondary" onClick={() => setRetry(n => n + 1)}>Retry</button>
-            </> : profile ? <>
-                <div className="profile-summary">
-                    <div className="avatar" aria-hidden="true">{profile.displayName.slice(0, 1).toUpperCase() || 'M'}</div>
-                    <div><strong>{profile.displayName}</strong><p className="muted">{profile.email ?? 'No email on file'}</p></div>
+        <AppShell displayName={profile?.displayName ?? null} avatarUrl={profile?.avatarUrl ?? null}>
+            <h1 className="display page-title">Settings</h1>
+            <div className="settings-grid">
+                <nav className="settings-nav" aria-label="Settings sections">
+                    <a href="#profile">Profile</a>
+                    <a href="#account">Account</a>
+                </nav>
+                <div className="settings-sections">
+                    <section id="profile" className="card" aria-labelledby="profile-heading">
+                        <h2 id="profile-heading" className="card-title">Profile</h2>
+                        {error ? <>
+                            <p role="alert" className="notice notice-error">{error}</p>
+                            <div className="form-actions">
+                                <button className="btn btn-outline" onClick={() => setRetry(n => n + 1)}>Try again</button>
+                            </div>
+                        </> : profile
+                            ? <ProfileEditor profile={profile} token={token} onSaved={setProfile} />
+                            : <p role="status" className="muted">Connecting to your Lockroom account…</p>}
+                    </section>
+
+                    <section id="account" className="card" aria-labelledby="account-heading">
+                        <h2 id="account-heading" className="card-title">Account</h2>
+                        <div className="account-row">
+                            <p>{email ? <>Signed in as <strong>{email}</strong></> : 'Signed in'}</p>
+                            <button className="btn btn-outline btn-sm" onClick={() => void signOut()} disabled={signingOut}>
+                                {signingOut ? 'Signing out…' : 'Sign out'}
+                            </button>
+                        </div>
+                        {signOutError && <p className="notice notice-error" role="alert">{signOutError}</p>}
+                    </section>
                 </div>
-                <ProfileEditor profile={profile} token={token} onSaved={setProfile} />
-            </> : <p role="status" className="muted">Connecting to your Lockroom account…</p>}
-            <button className="secondary" onClick={() => void signOut()} disabled={signingOut}>
-                {signingOut ? 'Signing out…' : 'Sign out'}
-            </button>
-            {signOutError && <p className="notice error" role="alert">{signOutError}</p>}
-        </>
+            </div>
+        </AppShell>
     )
 }
