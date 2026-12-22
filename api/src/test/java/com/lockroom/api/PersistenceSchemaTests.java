@@ -46,7 +46,7 @@ class PersistenceSchemaTests {
     @Container
     @ServiceConnection
     static final PostgreSQLContainer POSTGRES =
-        new PostgreSQLContainer("postgres:17-alpine").withDatabaseName("lockroom_schema_test");
+            new PostgreSQLContainer("postgres:17-alpine").withDatabaseName("lockroom_schema_test");
 
     @Autowired JdbcTemplate jdbc;
     @Autowired EntityManagerFactory emf;
@@ -73,23 +73,23 @@ class PersistenceSchemaTests {
             SELECT version FROM flyway_schema_history
             WHERE success AND version IS NOT NULL ORDER BY installed_rank
             """, String.class);
-        assertEquals(IntStream.rangeClosed(1, 15).mapToObj(Integer::toString).toList(), actual);
+        assertEquals(IntStream.rangeClosed(1, 16).mapToObj(Integer::toString).toList(), actual);
         Set<String> tables = new HashSet<>(jdbc.queryForList("""
             SELECT table_name FROM information_schema.tables
              WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
             """, String.class));
         Set<String> domain = lines("domain-primary-keys.txt").stream()
-            .map(s -> s.split("[|]", 2)[0]).collect(Collectors.toSet());
+                .map(s -> s.split("[|]", 2)[0]).collect(Collectors.toSet());
         Set<String> expected = new HashSet<>(domain);
         expected.addAll(Set.of("event_publication", "flyway_schema_history"));
         assertEquals(expected, tables);
         assertEquals(Set.of("v_group_week_score", "v_group_season_score"),
-            new HashSet<>(jdbc.queryForList("""
+                new HashSet<>(jdbc.queryForList("""
                 SELECT table_name FROM information_schema.views WHERE table_schema = 'public'
                 """, String.class)));
         Set<String> mappings = emf.getMetamodel().getEntities().stream()
-            .map(e -> e.getJavaType().getAnnotation(Table.class))
-            .filter(java.util.Objects::nonNull).map(Table::name).collect(Collectors.toSet());
+                .map(e -> e.getJavaType().getAnnotation(Table.class))
+                .filter(java.util.Objects::nonNull).map(Table::name).collect(Collectors.toSet());
         assertEquals(domain, mappings);
         assertEquals(41, emf.getMetamodel().getEntities().size());
         for (String type : lines("repositories.txt")) {
@@ -139,7 +139,8 @@ class PersistenceSchemaTests {
             """, String.class));
         assertTrue(indexes.containsAll(lines("named-indexes.txt")));
         for (String name : List.of("uq_user_sportsbook_primary", "uq_pick_weekly_lock",
-                 "uq_insight_request_slot", "uq_insight_request_active_game")) {
+                "uq_insight_request_slot", "uq_insight_request_active_game",
+                "uq_team_espn_provider_id", "uq_player_espn_provider_id", "uq_game_espn_provider_id")) {
             assertEquals(Boolean.TRUE, jdbc.queryForObject("""
                 SELECT x.indisunique AND x.indpred IS NOT NULL FROM pg_index x
                 JOIN pg_class i ON i.oid = x.indexrelid
@@ -174,7 +175,7 @@ class PersistenceSchemaTests {
         em.clear();
         assertEquals(AppUser.Status.ACTIVE, users.findById(userId).orElseThrow().getStatus());
         assertEquals(userId, users.findByUsernameIgnoreCase(("test_" + tag).toUpperCase(java.util.Locale.ROOT))
-            .orElseThrow().getId());
+                .orElseThrow().getId());
         assertEquals(tag, teams.findById(id.teamId).orElseThrow().getProviderKeys().get("test"));
         assertTrue(seasonTeams.findById(id).isPresent());
     }
