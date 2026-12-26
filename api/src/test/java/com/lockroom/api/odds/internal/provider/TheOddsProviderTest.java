@@ -17,11 +17,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TheOddsApiProviderTest {
+    // Synthetic fixture shaped like The Odds API v4 /odds response; not live data.
     private static final String ODDS = """
         [{"id":"ev1","sport_key":"americanfootball_nfl","commence_time":"2025-09-07T17:00:00Z",
           "home_team":"New Orleans Saints","away_team":"Arizona Cardinals",
-          "bookmakers":[{"key":"draftkings","title":"DraftKings","markets":[
-            {"key":"h2h","last_update":"2025-09-07T12:00:00Z","outcomes":[
+          "bookmakers":[{"key":"draftkings","title":"DraftKings","last_update":"2025-09-07T12:00:00Z","markets":[
+            {"key":"h2h","outcomes":[
               {"name":"Arizona Cardinals","price":-238},{"name":"New Orleans Saints","price":195}]},
             {"key":"spreads","outcomes":[
               {"name":"Arizona Cardinals","price":-110,"point":-6.5},{"name":"New Orleans Saints","price":-110,"point":6.5}]},
@@ -43,11 +44,14 @@ class TheOddsApiProviderTest {
             assertEquals("test-key", f.apiKey);
             assertFalse(f.query.contains("apiKey"));
             assertEquals(1, batch.events().size());
+            assertEquals(3, batch.events().getFirst().bookmakers().getFirst().markets().size());
+            assertEquals(0, batch.skippedMarkets());
             assertEquals(new OddsProvider.OddsQuota(497, 3, 3), batch.quota());
         }
     }
 
-    @Test void missingKeyMakesNoHttpCall() throws Exception {
+    @Test
+    void missingKeyMakesNoHttpCall() throws Exception {
         try (var f = new Fixture(ODDS, 200, QUOTA, 0)) {
             var provider = f.provider("  ", Duration.ofSeconds(2));
             assertFalse(provider.enabled());
@@ -57,7 +61,8 @@ class TheOddsApiProviderTest {
         }
     }
 
-    @Test void timeoutFailsAsUnavailable() throws Exception {
+    @Test
+    void timeoutFailsAsUnavailable() throws Exception {
         try (var f = new Fixture(ODDS, 200, QUOTA, 1500)) {
             var ex = assertThrows(OddsProviderException.class,
                     () -> f.provider("test-key", Duration.ofMillis(300)).fetchNflOdds(FEATURED));
@@ -65,7 +70,8 @@ class TheOddsApiProviderTest {
         }
     }
 
-    @Test void classifiesFailuresWithoutRetryingOrLeakingTheKey() throws Exception {
+    @Test
+    void classifiesFailuresWithoutRetryingOrLeakingTheKey() throws Exception {
         record Case(String body, int status, Map<String, String> headers, Kind expected) {}
         for (var c : List.of(
                 new Case("INVALID_KEY", 401, Map.of(), Kind.UNAUTHORIZED),
@@ -79,8 +85,8 @@ class TheOddsApiProviderTest {
                 var ex = assertThrows(OddsProviderException.class,
                         () -> f.provider("test-key", Duration.ofSeconds(2)).fetchNflOdds(FEATURED));
                 assertEquals(c.expected(), ex.kind(), c.body());
-                assertEquals(1, f.calls.get());                   // never retries
-                assertFalse(ex.getMessage().contains("test-key")); // never leaks the key
+                assertEquals(1, f.calls.get());                     // never retries
+                assertFalse(ex.getMessage().contains("test-key"));  // never leaks the key
             }
         }
     }
@@ -88,7 +94,9 @@ class TheOddsApiProviderTest {
     private static final class Fixture implements AutoCloseable {
         final HttpServer server;
         final AtomicInteger calls = new AtomicInteger();
-        volatile String path, query, apiKey;
+        volatile String path;
+        volatile String query;
+        volatile String apiKey;
 
         Fixture(String body, int status, Map<String, String> headers, long delayMs) throws Exception {
             server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
@@ -97,7 +105,7 @@ class TheOddsApiProviderTest {
                 path = exchange.getRequestURI().getPath();
                 query = exchange.getRequestURI().getQuery();   // decoded, so commas compare cleanly
                 apiKey = exchange.getRequestHeaders().getFirst("x-api-key");
-                try { Thread.sleep(delayMs); } catch (InterruptedException ignored) {}
+                try { Thread.sleep(delayMs); } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
                 byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
                 headers.forEach((k, v) -> exchange.getResponseHeaders().set(k, v));
                 exchange.getResponseHeaders().set("Content-Type", "application/json");
@@ -112,7 +120,7 @@ class TheOddsApiProviderTest {
             var settings = new LockroomProperties.Odds(key,
                     URI.create("http://127.0.0.1:" + server.getAddress().getPort()),
                     null, Duration.ofSeconds(2), readTimeout);
-            return new TheOddsApiProvider(settings, JsonMapper.builder().build());
+            return new TheOddsApiProvider(settings);
         }
 
         @Override public void close() { server.stop(0); }
