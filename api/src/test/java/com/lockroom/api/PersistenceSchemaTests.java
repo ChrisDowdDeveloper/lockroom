@@ -73,7 +73,7 @@ class PersistenceSchemaTests {
             SELECT version FROM flyway_schema_history
             WHERE success AND version IS NOT NULL ORDER BY installed_rank
             """, String.class);
-        assertEquals(IntStream.rangeClosed(1, 16).mapToObj(Integer::toString).toList(), actual);
+        assertEquals(IntStream.rangeClosed(1, 17).mapToObj(Integer::toString).toList(), actual);
         Set<String> tables = new HashSet<>(jdbc.queryForList("""
             SELECT table_name FROM information_schema.tables
              WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
@@ -140,7 +140,7 @@ class PersistenceSchemaTests {
         assertTrue(indexes.containsAll(lines("named-indexes.txt")));
         for (String name : List.of("uq_user_sportsbook_primary", "uq_pick_weekly_lock",
                 "uq_insight_request_slot", "uq_insight_request_active_game",
-                "uq_team_espn_provider_id", "uq_player_espn_provider_id", "uq_game_espn_provider_id")) {
+                "uq_team_espn_provider_id", "uq_player_espn_provider_id", "uq_game_espn_provider_id", "uq_sportsbook_the_odds_api_key")) {
             assertEquals(Boolean.TRUE, jdbc.queryForObject("""
                 SELECT x.indisunique AND x.indpred IS NOT NULL FROM pg_index x
                 JOIN pg_class i ON i.oid = x.indexrelid
