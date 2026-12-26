@@ -2,6 +2,10 @@ package com.lockroom.api.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+import java.net.URI;
+import java.time.Duration;
+import java.util.List;
+
 @ConfigurationProperties(prefix = "lockroom")
 public record LockroomProperties(
         Database database,
@@ -24,8 +28,27 @@ public record LockroomProperties(
     ) {}
 
     public record Odds(
-            String apiKey
-    ) {}
+            String apiKey,
+            URI baseUrl,
+            List<String> bookmakers,
+            Duration connectTimeout,
+            Duration readTimeout
+    ) {
+        public Odds {
+            baseUrl = baseUrl != null ? baseUrl : URI.create("https://api.the-odds-api.com");
+            bookmakers = bookmakers != null && !bookmakers.isEmpty()
+                    ? List.copyOf(bookmakers)
+                    : List.of("draftkings", "fanduel", "betmgm", "betrivers");
+            connectTimeout = connectTimeout != null ? connectTimeout : Duration.ofSeconds(5);
+            readTimeout = readTimeout != null ? readTimeout : Duration.ofSeconds(10);
+        }
+
+        public boolean enabled() { return apiKey != null && !apiKey.isBlank(); }
+
+        @Override public String toString() {
+            return  "Odds[enabled=" + enabled() + ", baseUrl=" + baseUrl + ", bookmakers=" + bookmakers + "]";
+        }
+    }
 
     public record Model(
             String serviceUrl,
