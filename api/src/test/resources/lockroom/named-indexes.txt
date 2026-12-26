@@ -66,3 +66,4 @@ uq_insight_request_active_game
 uq_insight_request_slot
 uq_pick_weekly_lock
 uq_user_sportsbook_primary
+uq_sportsbook_the_odds_api_key

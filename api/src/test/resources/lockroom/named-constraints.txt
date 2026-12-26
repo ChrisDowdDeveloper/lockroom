@@ -206,3 +206,4 @@ uq_week_id_season
 uq_week_phase_number
 uq_week_sequence
 uq_week_tiebreak_game
+ck_sportsbook_the_odds_api_key
